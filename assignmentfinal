@@ -1,0 +1,114 @@
+// Problem-01:totalFine
+
+function totalFine(fare) {
+
+// You have to write your code here
+
+if (typeof fare !== "number" || fare <= 0) {
+return "Invalid";
+}
+var surcharge = fare * 20 / 100;
+var serviceCharge = 30;
+var total = fare + surcharge + serviceCharge;
+return total;
+}
+
+
+
+
+
+// Problem-02:onlyCharacter
+
+function onlyCharacter(str) {
+
+// You have to write your code here
+
+if (typeof str !== "string") {
+return "Invalid";
+}
+var clean = str.replace(/\s+/g, "");
+var upper = clean.toUpperCase();
+return upper;
+}
+
+
+
+
+
+// Problem-03: bestTeam
+
+function bestTeam(player1, player2) {
+
+// You have to write your code here
+
+if (typeof player1 !== "object" || typeof player2 !== "object" || player1 === null || player2 === null) {
+return "Invalid";
+}
+var total1 = player1.foul + player1.cardY + player1.cardR;
+var total2 = player2.foul + player2.cardY + player2.cardR;
+
+if (total1 < total2) {
+return player1.name;
+} else if (total2 < total1) {
+return player2.name;
+} 
+else {
+return "Tie";
+}
+}
+
+
+
+
+
+// Problem-04: isSame
+
+function isSame(arr1, arr2) {
+
+// You have to write your code here
+
+if (!Array.isArray(arr1) || !Array.isArray(arr2)) {
+return "Invalid";
+}
+if (arr1.length !== arr2.length) {
+return false;
+}
+for (var i = 0; i < arr1.length; i++) {
+if (arr1[i] !== arr2[i]) {
+return false;
+}
+}
+return true;
+}
+
+
+
+
+
+// Problem-05: resultReport
+
+function resultReport(marks) {
+
+// You have to write your code here
+
+if (!Array.isArray(marks)) {
+return "Invalid";
+}
+if (marks.length === 0) {
+return { finalScore: 0, pass: 0, fail: 0 };
+}
+var sum = 0;
+var passCount = 0;
+var failCount = 0;
+
+for (var i = 0; i < marks.length; i++) {
+sum += marks[i];
+if (marks[i] >= 40) {
+passCount++;
+} else {
+failCount++;
+}
+}
+var avg = Math.round(sum / marks.length);
+return { finalScore: avg, pass: passCount, fail: failCount };
+}

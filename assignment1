@@ -1,0 +1,14 @@
+// Problem-01:totalFine
+
+function totalFine(fare) {
+
+// You have to write your code here
+
+if (typeof fare !== "number" || fare <= 0) {
+return "Invalid";
+}
+var surcharge = fare * 20 / 100;
+var serviceCharge = 30;
+var total = fare + surcharge + serviceCharge;
+return total;
+}

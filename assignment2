@@ -1,0 +1,13 @@
+// Problem-02:onlyCharacter
+
+function onlyCharacter(str) {
+
+// You have to write your code here
+
+if (typeof str !== "string") {
+return "Invalid";
+}
+var clean = str.replace(/\s+/g, "");
+var upper = clean.toUpperCase();
+return upper;
+}
